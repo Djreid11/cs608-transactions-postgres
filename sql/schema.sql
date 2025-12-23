@@ -1,0 +1,28 @@
+DROP TABLE IF EXISTS Stock;
+DROP TABLE IF EXISTS Product;
+DROP TABLE IF EXISTS Depot;
+
+CREATE TABLE Product (
+  prodid  VARCHAR(10) PRIMARY KEY,
+  pname   VARCHAR(50) NOT NULL,
+  price   INTEGER NOT NULL
+);
+
+CREATE TABLE Depot (
+  depid    VARCHAR(10) PRIMARY KEY,
+  dname    VARCHAR(50) NOT NULL,
+  capacity INTEGER NOT NULL
+);
+
+CREATE TABLE Stock (
+  prodid   VARCHAR(10) NOT NULL,
+  depid    VARCHAR(10) NOT NULL,
+  quantity INTEGER NOT NULL,
+  PRIMARY KEY (prodid, depid),
+  FOREIGN KEY (prodid) REFERENCES Product(prodid)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE,
+  FOREIGN KEY (depid) REFERENCES Depot(depid)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
+);
